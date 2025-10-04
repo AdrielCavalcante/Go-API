@@ -1,0 +1,60 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  posts: [Post!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Post {
+  id: ID!
+  title: String!
+  content: String!
+  authorID: ID!
+  author: User!
+  createdAt: String!
+  updatedAt: String!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input CreatePostInput {
+  title: String!
+  content: String!
+  authorID: ID!
+}
+
+input UpdatePostInput {
+  id: ID!
+  title: String
+  content: String
+}
+
+type Query {
+  # Users
+  users: [User!]!
+  user(id: ID!): User
+  
+  # Posts
+  posts: [Post!]!
+  post(id: ID!): Post
+  postsByAuthor(authorID: ID!): [Post!]!
+  
+  # Combined queries - the magic happens here!
+  userWithPosts(id: ID!): User
+}
+
+type Mutation {
+  # Users
+  createUser(input: CreateUserInput!): User!
+  
+  # Posts  
+  createPost(input: CreatePostInput!): Post!
+  updatePost(input: UpdatePostInput!): Post!
+  deletePost(id: ID!): Boolean!
+}
