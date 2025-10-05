@@ -79,12 +79,12 @@ func (r *postResolver) Author(ctx context.Context, obj *domainmodel.Post) (*doma
 
 // CreatedAt is the resolver for the createdAt field.
 func (r *postResolver) CreatedAt(ctx context.Context, obj *domainmodel.Post) (string, error) {
-	panic(fmt.Errorf("not implemented: CreatedAt - createdAt"))
+	return obj.CreatedAt.String(), nil
 }
 
 // UpdatedAt is the resolver for the updatedAt field.
 func (r *postResolver) UpdatedAt(ctx context.Context, obj *domainmodel.Post) (string, error) {
-	panic(fmt.Errorf("not implemented: UpdatedAt - updatedAt"))
+	return obj.UpdatedAt.String(), nil
 }
 
 // Users is the resolver for the users field.
